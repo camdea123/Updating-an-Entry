@@ -37,5 +37,19 @@ bookRoute.route('/add-book').post((req, res, next) => {
     })
   });
 
-
+  //Update a book
+  bookRoute.route('/update-book/:id').put((req, res) => {
+    Book.findByIdAndUpdate(
+      req.params.id, 
+      { $set: req.body },
+      { new: true }
+    )
+    .then((book) => {
+      res.status(200).json(book);
+    })
+    .catch((error) => {
+      console.error(`Could not update book: ${error}`);
+    });
+  });
+  
 module.exports = bookRoute;

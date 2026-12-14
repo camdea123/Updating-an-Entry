@@ -1,0 +1,73 @@
+
+<div class="container">
+  <h2>Edit Book</h2>
+
+  <form *ngIf="book" (ngSubmit)="onSubmit()">
+
+    <div class="form-group mb-3">
+      <label>ISBN</label>
+      <input
+        type="text"
+        class="form-control"
+        name="isbn"
+        [(ngModel)]="book.isbn">
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Title</label>
+      <input
+        type="text"
+        class="form-control"
+        name="title"
+        [(ngModel)]="book.title">
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Author</label>
+      <input
+        type="text"
+        class="form-control"
+        name="author"
+        [(ngModel)]="book.author">
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Description</label>
+      <textarea
+        class="form-control"
+        name="description"
+        [(ngModel)]="book.description">
+      </textarea>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Published Year</label>
+      <input
+        type="number"
+        class="form-control"
+        name="publishedYear"
+        [(ngModel)]="book.published_year">
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Publisher</label>
+      <input
+        type="text"
+        class="form-control"
+        name="publisher"
+        [(ngModel)]="book.publisher">
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      Update Book
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary ms-2"
+      routerLink="/books-list">
+      Cancel
+    </button>
+
+  </form>
+</div>

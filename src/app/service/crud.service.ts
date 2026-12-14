@@ -40,6 +40,16 @@ export class CrudService {
       catchError(this.handleError)
     )
   }
+
+  //Update
+  UpdateBook(id: any, data: any): Observable<any> {
+    let API_URL = `${this.REST_API}/update-book/${id}`;
+    return this.httpClient.put(API_URL, data, { 
+      headers: this.httpHeaders 
+    }).pipe(
+      catchError(this.handleError)
+    )
+  }
  
   // Error 
   handleError(error: HttpErrorResponse) {

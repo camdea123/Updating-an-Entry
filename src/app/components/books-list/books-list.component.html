@@ -25,6 +25,11 @@
               <button class="btn btn-sm btn-primary"
               (click)="onDelete(book._id)">Delete
               </button>
+
+              <button class="btn btn-sm btn-warning"
+                [routerLink]="['/edit-book', book._id]">
+                Update
+              </button>
             </td>
           </tr>
         </tbody>
